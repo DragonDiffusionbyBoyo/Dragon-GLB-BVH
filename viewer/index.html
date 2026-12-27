@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Dragon GLB + BVH Studio</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<aside id="left">
+  <label>Character (GLB)<select id="glb"></select></label>
+  <label>Preview detail<select id="tris">
+    <option value="20000">Low (20k triangles)</option>
+    <option value="60000" selected>Medium (60k)</option>
+    <option value="200000">High (200k)</option></select></label>
+  <label class="btn">Add GLB / BVH files<input id="upload" type="file" accept=".glb,.bvh" multiple hidden></label>
+  <input id="filter" placeholder="Filter BVH files">
+  <select id="bvh" size="12"></select>
+  <button id="refresh">Rescan folders</button>
+  <details id="mapbox"><summary>Bone map</summary>
+    <p class="hint">BVH joint used for each body part.</p><div id="maprows"></div>
+    <button id="mapreset">Back to automatic</button></details>
+</aside>
+<main>
+  <div id="view"></div>
+  <div id="status">Pick a character, then a BVH.</div>
+  <div id="transport">
+    <button id="play">Pause</button>
+    <input id="scrub" type="range" min="0" max="1" step="0.001" value="0">
+    <span id="time">0.00 s</span>
+    <label class="inline"><input type="checkbox" id="bones">Bones</label>
+    <label class="inline"><input type="checkbox" id="follow" checked>Follow</label>
+    <button id="frameBtn">Re-centre</button>
+  </div>
+</main>
+<aside id="right">
+  <h3>Clip</h3>
+  <label>Name<input id="name" placeholder="walk"></label>
+  <label class="inline"><input type="checkbox" id="loop">Looped (adds -loop)</label>
+  <label>In frame <output id="startOut"></output><input type="range" id="start" min="0" value="0"></label>
+  <label>Out frame <output id="endOut"></output><input type="range" id="end" min="0" value="0"></label>
+  <button id="findLoop">Find best loop between In and Out</button>
+  <label>Loop blend (seconds)<input type="number" id="blend" value="0.25" min="0" max="2" step="0.05"></label>
+  <label>Movement<select id="root">
+    <option value="in_place">In place (game code moves it)</option>
+    <option value="root_motion">Keep travel in the hips</option>
+    <option value="locked">Pin hips horizontally</option></select></label>
+  <label class="inline"><input type="checkbox" id="face" checked>Start facing front</label>
+  <div class="grid">
+    <label>Turn (deg)<input type="number" id="yaw" value="0" step="15"></label>
+    <label>Height<input type="number" id="height" value="0" step="0.01"></label>
+    <label>Speed<input type="number" id="speed" value="1" step="0.1" min="0.1"></label>
+    <label>Stride scale<input type="number" id="scale" value="1" step="0.05" min="0.1"></label>
+    <label>Bake FPS<select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label>
+    <label>BVH up axis<select id="up"><option value="auto">Auto</option><option value="y">Y</option><option value="z">Z</option></select></label>
+  </div>
+  <button id="add" class="primary">Add to bake list</button>
+  <h3>Bake list</h3>
+  <ul id="clips"></ul>
+  <label class="inline"><input type="checkbox" id="keep">Keep animations already in the GLB</label>
+  <label>Output name<input id="outName" placeholder="character_anim"></label>
+  <button id="bake" class="primary">Bake into GLB copy</button>
+  <div id="result"></div>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
