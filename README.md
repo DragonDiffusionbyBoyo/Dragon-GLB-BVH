@@ -3,6 +3,8 @@
 
 Load a rigged (Mixamo) GLB, try BVH clips on it, and bake the keepers into a copy of the file.
 
+https://youtu.be/JX8UsjBDY3c
+
 ## Install
 Unzip so that you have `ComfyUI/custom_nodes/Dragon-GLB-BVH/`, then restart ComfyUI.
 It needs only numpy and Pillow, which ComfyUI already has.
