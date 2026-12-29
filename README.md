@@ -1,4 +1,5 @@
 # Dragon-GLB-BVH
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E1E01W3X6E)
 
 Load a rigged (Mixamo) GLB, try BVH clips on it, and bake the keepers into a copy of the file.
 
